@@ -590,7 +590,7 @@ Promise.all([fetch('data/rutas.json').then(r=>r.json()),fetch('data/geo.json').t
 
 <script>
 (()=>{
-  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  if('serviceWorker' in navigator)addEventListener('load',()=>{const SW=navigator.serviceWorker,had=!!SW.controller;SW.addEventListener('controllerchange',()=>{if(had&&!window.__rl){window.__rl=1;location.reload()}});SW.register('sw.js',{updateViaCache:'none'}).catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')SW.getRegistration().then(r=>r&&r.update()).catch(()=>{})})});
   let deferred=null;const btn=document.getElementById('install');
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
   btn.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;btn.hidden=true});
