@@ -253,7 +253,10 @@ const SUMMITS=[
   {n:'Puig Major',a:1445,p:'Islas Baleares · zona militar',ll:[39.8075,2.7928],s:'pend'},
   {n:'Comapedrosa',a:2942,p:'Andorra · extra',ll:[42.5843,1.4447],s:'extra'},
   {n:'Torre, Serra da Estrela',a:1993,p:'Portugal continental',ll:[40.3217,-7.6114],s:'done'},
-  {n:'Piquinho, Pico (Azores)',a:2351,p:'Techo de Portugal',ll:[38.4686,-28.3994],s:'done'}];
+  {n:'Piquinho, Pico (Azores)',a:2351,p:'Techo de Portugal',ll:[38.4686,-28.3994],s:'done'},
+  {n:'Teide',a:3715,p:'Tenerife · techo de España',ll:[28.2723,-16.6425],s:'done'}];
+// Cumbre más alta subida (no tiene track en Wikiloc): se muestra en Récords
+const CUMBRE_MAX={n:'Teide',a:3715,p:'Tenerife · techo de España'};
 const VISITED=['ES','PT','FR','BE','NL','CH','AT','IT','SI','PL','GR','MT','IS'];
 let nf;try{nf=new Intl.NumberFormat('es-ES',{useGrouping:'always'});nf.format(1000)}catch(e){nf=new Intl.NumberFormat('es-ES')}
 const nf1=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1});
@@ -422,7 +425,7 @@ function records(vis){
   let best=1,cur=1,end=wk[0];for(let i=1;i<wk.length;i++){cur=wk[i]===wk[i-1]+1?cur+1:1;if(cur>best){best=cur;end=wk[i]}}
   const byl={};vis.filter(r=>r.p==='ES'&&r.l).forEach(r=>byl[r.l]=(byl[r.l]||0)+1);const fav=Object.entries(byl).sort((a,b)=>b[1]-a[1])[0];
   const circ=vis.filter(r=>r.c).length;
-  ul.innerHTML=rr('La más larga',lon,nf1.format(lon.d)+' km')+rr('Más desnivel',up,nf.format(up.e)+' m')+rr('Más alto',hi,nf.format(hi.x)+' m')
+  ul.innerHTML=rr('La más larga',lon,nf1.format(lon.d)+' km')+rr('Más desnivel',up,nf.format(up.e)+' m')+(vis.length===R.length&&CUMBRE_MAX.a>(hi.x||0)?tx('Cumbre más alta',esc(CUMBRE_MAX.n+' ('+CUMBRE_MAX.p+')'),nf.format(CUMBRE_MAX.a)+' m')+rr('Más alto con track',hi,nf.format(hi.x)+' m'):rr('Más alto',hi,nf.format(hi.x)+' m'))
     +tx('Mes con más kilómetros',cap(fmtMonth(bm[0])),nf.format(Math.round(bm[1]))+' km')
     +tx('Racha más larga',best===1?'Una semana':'Semanas seguidas con alguna ruta',best+(best===1?' semana':' semanas'))
     +(fav?tx('Municipio más repetido',esc(fav[0]),fav[1]+(fav[1]===1?' ruta':' rutas')):'')

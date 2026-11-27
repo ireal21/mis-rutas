@@ -1,6 +1,6 @@
 // Service worker de «Mis rutas»: app disponible sin conexión.
 // Cambia VERSION cuando cambie el código de la página para forzar la actualización.
-const VERSION = 'mis-rutas-v1';
+const VERSION = 'mis-rutas-v2';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'leaflet.js', 'leaflet.css', 'fonts/fonts.css',
   'fonts/barlow-latin-400-normal.woff2', 'fonts/barlow-latin-500-normal.woff2', 'fonts/barlow-latin-600-normal.woff2',
